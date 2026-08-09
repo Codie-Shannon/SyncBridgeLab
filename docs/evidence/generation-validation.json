@@ -1,0 +1,44 @@
+{
+  "project": "SyncBridge Lab",
+  "version": "0.1.0",
+  "status": "passed",
+  "screenshotGroups": 2,
+  "screenshots": 8,
+  "dimensions": {
+    "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/01-desktop-overview.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/02-desktop-workflow.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/03-desktop-review.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/04-mobile-workflow.png": [
+      390,
+      844
+    ],
+    "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/01-desktop-assurance.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/02-desktop-reporting.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/03-desktop-boundaries.png": [
+      1440,
+      900
+    ],
+    "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/04-mobile-assurance.png": [
+      390,
+      844
+    ]
+  },
+  "nativeValidation": [],
+  "nativeToolchainAvailable": false,
+  "dataBoundary": "All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement."
+}

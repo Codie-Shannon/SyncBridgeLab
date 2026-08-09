@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "project": "SyncBridge Lab",
+  "repoName": "SyncBridgeLab",
+  "version": "0.1.0",
+  "status": "generated-review-baseline",
+  "tier": "Core",
+  "category": "Technical support lab",
+  "stack": ".NET 8 / ASP.NET Core / C# 12",
+  "stackKind": "dotnet",
+  "officialScreenshotGroups": 2,
+  "officialScreenshots": 8,
+  "data": "synthetic",
+  "dataBoundary": "All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement.",
+  "nativeReviewRequired": true,
+  "publicReleaseApproved": false,
+  "screenshotGroups": [
+    "SG01 - Offline Outbox, Sync, and Device Continuity",
+    "SG02 - Conflict Review, Recovery, and Audit Evidence"
+  ]
+}

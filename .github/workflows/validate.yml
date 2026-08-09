@@ -1,0 +1,36 @@
+name: Validate SyncBridge Lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build
+        run: dotnet build --configuration Release
+      - name: Deterministic tests
+        shell: pwsh
+        run: |
+          $test = Get-ChildItem tests -Filter *.csproj -Recurse | Select-Object -First 1
+          dotnet run --configuration Release --project $test.FullName
+      - name: Repository and evidence validation
+        run: python tools/verify_release.py
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sync-bridge-lab-validation
+          path: artifacts/validation
+          if-no-files-found: warn

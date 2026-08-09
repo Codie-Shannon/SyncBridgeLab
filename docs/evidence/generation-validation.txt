@@ -1,0 +1,6 @@
+SyncBridge Lab repository verification passed.
+Screenshot groups: 2
+Screenshots:       8
+Stack kind:        dotnet
+Native checks:     0
+Public boundary:   passed
