@@ -1,0 +1,30 @@
+[
+  {
+    "Record": "Shopping-14",
+    "Device": "Phone-A",
+    "Local version": "6",
+    "Server version": "6",
+    "State": "Synced"
+  },
+  {
+    "Record": "Note-22",
+    "Device": "Laptop",
+    "Local version": "3",
+    "Server version": "4",
+    "State": "Conflict"
+  },
+  {
+    "Record": "PhotoTag-07",
+    "Device": "Tablet",
+    "Local version": "8",
+    "Server version": "8",
+    "State": "Queued"
+  },
+  {
+    "Record": "Task-88",
+    "Device": "Phone-A",
+    "Local version": "5",
+    "Server version": "5",
+    "State": "Retry"
+  }
+]
