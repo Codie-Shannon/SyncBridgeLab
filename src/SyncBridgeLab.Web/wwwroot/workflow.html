@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncBridge Lab · Workflow</title><link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#55d6be;}</style></head>
+<body><div class="shell"><header class="topbar"><div class="brand"><div class="logo">SB</div><div><strong>SyncBridge Lab</strong><small>An offline-first synchronization lab with local outbox, server versions, idempotent commands, conflicts, review, retry, and continuity</small></div></div>
+<div class="top-meta"><span class="pill">.NET 8 / ASP.NET Core / C# 12</span><span class="pill accent">Synthetic portfolio environment</span></div></header>
+<div class="body-grid"><aside class="sidebar"><div class="side-label">Evidence views</div><nav class="nav"><a class="" href="overview.html"><span>Overview</span></a><a class="active" href="workflow.html"><span>Workflow</span></a><a class="" href="review.html"><span>Review</span></a><a class="" href="assurance.html"><span>Assurance</span></a><a class="" href="reporting.html"><span>Reporting</span></a><a class="" href="boundaries.html"><span>Boundaries</span></a></nav><div class="sidebar-note"><strong>Two screenshot groups</strong><br>SG01 - Offline Outbox, Sync, and Device Continuity<br><br>SG02 - Conflict Review, Recovery, and Audit Evidence</div></aside>
+<main class="main">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Technical support lab · Core two-SG project</div>
+        <h1>Controlled workflow</h1>
+        <p>Demonstrate mobile/desktop continuity without pretending conflicts can be merged automatically.</p>
+      </div>
+      <div class="hero-status">
+        <div class="status-line"><span class="status-dot"></span><span>Generated review baseline</span></div>
+        <p>v0.1.0 · synthetic data · local-first proof · native toolchain review still required where stated.</p>
+      </div>
+    </section><div class="grid-2"><section class="panel"><div class="eyebrow">End-to-end path</div><h2>SG01 - Offline Outbox, Sync, and Device Continuity</h2><div class="steps"><div class="step"><span class="num">1</span><strong>Edit offline</strong><span>Write local command with base version</span></div><div class="step"><span class="num">2</span><strong>Queue outbox</strong><span>Assign idempotency and device sequence</span></div><div class="step"><span class="num">3</span><strong>Push</strong><span>Server validates version and command</span></div><div class="step"><span class="num">4</span><strong>Detect conflict</strong><span>Preserve local and remote candidates</span></div><div class="step"><span class="num">5</span><strong>Resolve</strong><span>Choose local, remote, or manually merged value</span></div></div></section><div class="visual"><div class="visual-title">Offline device continuity</div><div class="device-flow">
+        <div class="device"><div class="screen"></div><strong>Phone A</strong><small>Outbox 4</small></div><div class="arrow">⇄</div>
+        <div class="device"><div class="screen"></div><strong>Sync bridge</strong><small>Idempotent queue</small></div><div class="arrow">⇄</div>
+        <div class="device"><div class="screen"></div><strong>Server</strong><small>Conflict 1</small></div></div></div></div><footer class="footer"><span>Created by Codie Shannon · SyncBridge Lab · v0.1.0</span><span>All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement.</span></footer></main></div></div></body></html>

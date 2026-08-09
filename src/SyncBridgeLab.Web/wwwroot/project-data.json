@@ -1,0 +1,35 @@
+{
+  "title": "SyncBridge Lab",
+  "description": "An offline-first synchronization lab with local outbox, server versions, idempotent commands, conflicts, review, retry, and continuity.",
+  "stack": ".NET 8 / ASP.NET Core / C# 12",
+  "sg1": "SG01 - Offline Outbox, Sync, and Device Continuity",
+  "sg2": "SG02 - Conflict Review, Recovery, and Audit Evidence",
+  "metrics": [
+    [
+      "Queued changes",
+      "17",
+      "3 devices"
+    ],
+    [
+      "Conflicts",
+      "4",
+      "Human review"
+    ],
+    [
+      "Last sync",
+      "18 sec",
+      "Demo clock"
+    ],
+    [
+      "Retry failures",
+      "2",
+      "Bounded"
+    ]
+  ],
+  "boundaries": [
+    "No silent last-write-wins",
+    "No automatic destructive merge",
+    "No claim of distributed-database completeness",
+    "No real user data"
+  ]
+}
