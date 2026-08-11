@@ -1,0 +1,54 @@
+{
+    "schemaVersion":  1,
+    "project":  "SyncBridge Lab",
+    "version":  "1.0.0",
+    "approved":  true,
+    "reviewMode":  "automated-native-web-evidence",
+    "reviewedAt":  "2026-08-11T17:52:51.3542993+12:00",
+    "checks":  [
+                   "Release build passed",
+                   "deterministic scenarios passed 16/16",
+                   "offline outbox ordering validated",
+                   "idempotent command replay validated",
+                   "conflict candidate preservation validated",
+                   "explicit conflict resolution validated",
+                   "audit evidence validated",
+                   "native outbox/push/conflict API smoke passed",
+                   "eight native browser screenshots captured",
+                   "zero cloud account dependencies"
+               ],
+    "screenshots":  [
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/01-desktop-overview.png",
+                            "sha256":  "cbf665273cb69980b6069e506b7542f76cac94099b4bf14357265306044f941e"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/02-desktop-workflow.png",
+                            "sha256":  "19c148e13f8ffb3105989f09de62a1b48bffc3bb5e04ea2de50375a24a6b8701"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/03-desktop-review.png",
+                            "sha256":  "95b39a7ba39661c5a2edc8051e1cfd9a4f0307d5d61b343201cae809badb1041"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-01-offline-outbox-sync-and-device-continuity/04-mobile-workflow.png",
+                            "sha256":  "87a43ddca5b2c254c9f14c6ca0dd17827a162bd36fff99e23f58e7c5091fbac4"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/01-desktop-assurance.png",
+                            "sha256":  "60e1be4550967c919caab2a4cf90685e1e446d254724fc58a3452e2b941e074a"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/02-desktop-reporting.png",
+                            "sha256":  "57960e9b45594139599f7bb0af0404fc96ce845eba5207d2b5ca4f5fe8f9340b"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/03-desktop-boundaries.png",
+                            "sha256":  "a83c104e50cdfc8f8ff4f18e2eef6c503393fc52ad6f08ceac573469274f8a72"
+                        },
+                        {
+                            "path":  "docs/screenshot-groups/screenshot-group-02-conflict-review-recovery-and-audit-evidence/04-mobile-assurance.png",
+                            "sha256":  "4b7ac75e0292a565978d43f5dafb7fa770d1cc296ac9ae6c8a3174e40d0d49a3"
+                        }
+                    ]
+}

@@ -1,0 +1,127 @@
+{
+    "health":  {
+                   "status":  "Healthy",
+                   "service":  "SyncBridgeLab.Web",
+                   "mode":  "Synthetic portfolio environment"
+               },
+    "status":  {
+                   "project":  "SyncBridge Lab",
+                   "version":  "1.0.0",
+                   "screenshotGroups":  2,
+                   "dataBoundary":  "All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement."
+               },
+    "demo":  {
+                 "metrics":  [
+                                 {
+                                     "label":  "Offline outbox",
+                                     "value":  "Ordered",
+                                     "note":  "Commands acknowledged in sequence"
+                                 },
+                                 {
+                                     "label":  "Duplicate commands",
+                                     "value":  "Idempotent",
+                                     "note":  "Replay ignored safely"
+                                 },
+                                 {
+                                     "label":  "Conflict model",
+                                     "value":  "Review",
+                                     "note":  "Local + remote preserved"
+                                 },
+                                 {
+                                     "label":  "Cloud account",
+                                     "value":  "None",
+                                     "note":  "Synthetic-only proof"
+                                 }
+                             ]
+             },
+    "queue":  {
+                  "accepted":  true,
+                  "state":  "Queued",
+                  "reason":  "Command added to offline outbox.",
+                  "evidence":  [
+                                   "command:CMD-001",
+                                   "device:DEVICE-A"
+                               ]
+              },
+    "outbox":  {
+                   "value":  [
+                                 {
+                                     "commandId":  "CMD-001",
+                                     "deviceId":  "DEVICE-A",
+                                     "recordId":  "REC-001",
+                                     "baseVersion":  1,
+                                     "data":  {
+                                                  "name":  "Offline value"
+                                              },
+                                     "createdAt":  "2026-08-11T05:52:36.4751044+00:00"
+                                 }
+                             ],
+                   "Count":  1
+               },
+    "ack":  {
+                "accepted":  true,
+                "state":  "Acknowledged",
+                "reason":  "Outbox command acknowledged.",
+                "evidence":  [
+                                 "command:CMD-001"
+                             ]
+            },
+    "push":  {
+                 "accepted":  true,
+                 "state":  "Synced",
+                 "reason":  "Command accepted at expected server version.",
+                 "evidence":  [
+                                  "version:3"
+                              ]
+             },
+    "conflict":  {
+                     "conflictId":  "CF-7C39807A",
+                     "recordId":  "REC-009",
+                     "localVersion":  3,
+                     "remoteVersion":  4,
+                     "localData":  {
+                                       "name":  "Local"
+                                   },
+                     "remoteData":  {
+                                        "name":  "Remote"
+                                    },
+                     "state":  "Review"
+                 },
+    "resolve":  {
+                    "accepted":  true,
+                    "state":  "Resolved",
+                    "reason":  "Conflict resolved using Manual review.",
+                    "evidence":  [
+                                     "choice:Manual"
+                                 ]
+                },
+    "audit":  {
+                  "value":  [
+                                {
+                                    "timestamp":  "2026-08-11T05:52:36.5234441+00:00",
+                                    "action":  "OutboxQueued",
+                                    "reference":  "CMD-001",
+                                    "detail":  "Synthetic offline command queued."
+                                },
+                                {
+                                    "timestamp":  "2026-08-11T05:52:36.5458375+00:00",
+                                    "action":  "OutboxAcknowledged",
+                                    "reference":  "CMD-001",
+                                    "detail":  "Synthetic command acknowledged in order."
+                                },
+                                {
+                                    "timestamp":  "2026-08-11T05:52:36.5552789+00:00",
+                                    "action":  "ConflictCreated",
+                                    "reference":  "CF-7C39807A",
+                                    "detail":  "Both local and remote candidates preserved."
+                                },
+                                {
+                                    "timestamp":  "2026-08-11T05:52:36.5662136+00:00",
+                                    "action":  "ConflictResolved",
+                                    "reference":  "CF-7C39807A",
+                                    "detail":  "Resolved using Manual."
+                                }
+                            ],
+                  "Count":  4
+              }
+}

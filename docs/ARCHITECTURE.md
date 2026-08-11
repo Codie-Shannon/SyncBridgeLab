@@ -1,40 +1,9 @@
 # Architecture
 
-## Overview
+`SyncBridgeLab.Core` owns outbox ordering, idempotent push decisions, conflict preservation, explicit resolution, and audit evidence.
 
-```text
-Reviewer / operator
-        |
-        v
-Evidence UI / application shell
-        |
-        v
-SyncBridgeEngine and project-specific domain rules
-        |
-        +--> synthetic fixtures
-        +--> audit/evidence output
-        +--> reports/exports
-```
+`SyncBridgeLab.Web` exposes these deterministic sync contracts through minimal ASP.NET Core endpoints and serves the evidence UI.
 
-## Stack
+`SyncBridgeLab.Tests` is an executable deterministic validation harness without an additional test-framework dependency.
 
-.NET 8 / ASP.NET Core / C# 12
-
-## Design principles
-
-1. **Synthetic by default.** All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement.
-2. **Review before consequence.** Ambiguous, destructive, external, or
-   security-sensitive actions stop at an explicit review boundary.
-3. **Evidence is part of the product.** The two screenshot groups, tests,
-   reports, and limitations are maintained with source.
-4. **No reskinned-clone claim.** The domain engine and evidence surfaces are
-   specific to SyncBridge Lab.
-5. **Fail visibly.** Unknown, offline, invalid, conflicting, or unsupported
-   states are represented explicitly.
-
-## Product boundary
-
-- No silent last-write-wins
-- No automatic destructive merge
-- No claim of distributed-database completeness
-- No real user data
+The project intentionally uses no cloud sync provider or durable remote store. The focus is the correctness of sync semantics and recovery boundaries.

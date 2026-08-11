@@ -1,0 +1,14 @@
+SyncBridge Lab v1.0.0 native validation
+
+- .NET target: net8.0
+- Release build: passed
+- Deterministic scenarios: 16/16 passed
+- Offline outbox ordering: passed
+- Idempotent command replay: passed
+- Conflict preservation/review: passed
+- Explicit conflict resolution: passed
+- Audit evidence: passed
+- Native sync API smoke: passed
+- Cloud dependencies: 0
+- Screenshot groups: 2
+- Native browser screenshots: 8

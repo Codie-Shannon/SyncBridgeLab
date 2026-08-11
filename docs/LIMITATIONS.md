@@ -1,23 +1,11 @@
 # Limitations
 
-## Current generated-baseline limitations
-
-- Native platform execution has not been performed in this container where the
-  required toolchain was unavailable.
-- The evidence UI is a public-safe review surface, not proof of production
-  deployment.
-- Synthetic metrics demonstrate the intended workflow and do not represent
-  customer outcomes.
-- Platform-specific preview screenshots must be recaptured from the real
-  application/editor when `BUILD_STATUS.md` requires it.
-
-## Product-specific boundaries
-
-- No silent last-write-wins
-- No automatic destructive merge
-- No claim of distributed-database completeness
-- No real user data
-
-## Data boundary
-
-All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement.
+- portfolio proof, not a production synchronization platform;
+- in-memory outbox/conflict state only;
+- no durable database;
+- no real device transport;
+- no cloud account;
+- no background scheduler;
+- version model is intentionally simple;
+- conflict resolution records the explicit choice but does not merge arbitrary fields automatically;
+- screenshots show the native ASP.NET-served evidence UI.
