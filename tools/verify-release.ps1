@@ -1,39 +1,65 @@
+param(
+    [switch]$AllowPendingReview,
+    [switch]$SkipEvidenceCapture
+)
+
+Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $RepoRoot
 
-$Python = Get-Command python -ErrorAction SilentlyContinue
-if (-not $Python) {
-    $Python = Get-Command py -ErrorAction SilentlyContinue
-}
-if (-not $Python) {
-    throw 'Python 3.11 or later is required for repository verification.'
+function Resolve-Python {
+    foreach ($Name in @('python','python3','python.exe','python3.exe')) {
+        $Command = Get-Command $Name -ErrorAction SilentlyContinue
+        if ($Command -and $Command.Source -and $Command.Source -notmatch '(?i)\\WindowsApps\\') {
+            return $Command.Source
+        }
+    }
+
+    $Py = Get-Command py.exe -ErrorAction SilentlyContinue
+    if ($Py) {
+        $Output = @(& $Py.Source -3 -c 'import sys; print(sys.executable)' 2>&1)
+        if ($LASTEXITCODE -eq 0) {
+            $Candidate = $Output |
+                ForEach-Object { "$_".Trim() } |
+                Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
+                Select-Object -First 1
+            if ($Candidate) { return $Candidate }
+        }
+    }
+
+    throw 'Python 3.11 or later is required.'
 }
 
-& $Python.Source .\tools\verify_release.py
+dotnet restore SyncBridgeLab.sln
+if ($LASTEXITCODE -ne 0) { throw 'dotnet restore failed.' }
+
+dotnet build SyncBridgeLab.sln --configuration Release --no-restore
+if ($LASTEXITCODE -ne 0) { throw 'dotnet build failed.' }
+
+dotnet run `
+    --configuration Release `
+    --no-build `
+    --project .\tests\SyncBridgeLab.Tests\SyncBridgeLab.Tests.csproj
+
 if ($LASTEXITCODE -ne 0) {
-    throw 'Static repository verification failed.'
+    throw 'SyncBridge Lab deterministic tests failed.'
 }
 
-if (Get-Command dotnet -ErrorAction SilentlyContinue) {
-    dotnet build --configuration Release
-    if ($LASTEXITCODE -ne 0) { throw 'dotnet build failed.' }
-
-    $TestProject = Get-ChildItem `
-        -Path (Join-Path $RepoRoot 'tests') `
-        -Filter '*.csproj' `
-        -Recurse |
-    Select-Object -First 1
-
-    dotnet run `
-        --configuration Release `
-        --project $TestProject.FullName
-
-    if ($LASTEXITCODE -ne 0) { throw 'Deterministic console tests failed.' }
-}
-else {
-    Write-Host 'dotnet is unavailable; native build remains pending.' -ForegroundColor Yellow
+if (-not $SkipEvidenceCapture) {
+    & (Join-Path $RepoRoot 'tools\capture-native-evidence.ps1')
 }
 
-Write-Host ''
-Write-Host 'SYNCBRIDGE LAB GENERATED BASELINE VERIFIED' -ForegroundColor Green
+$Python = Resolve-Python
+$Arguments = @((Join-Path $RepoRoot 'tools\verify_release.py'))
+
+if ($AllowPendingReview) { $Arguments += '--allow-pending-review' }
+
+& $Python @Arguments
+$VerifyExit = $LASTEXITCODE
+
+if ($VerifyExit -ne 0) {
+    throw "Static repository verification failed with exit code $VerifyExit."
+}
+
+Write-Host 'SYNCBRIDGE LAB RELEASE VERIFICATION PASSED' -ForegroundColor Green
