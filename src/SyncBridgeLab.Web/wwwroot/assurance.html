@@ -1,22 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SyncBridge Lab · Assurance</title><link rel="stylesheet" href="styles.css">
-<style>:root{--accent:#55d6be;}</style></head>
-<body><div class="shell"><header class="topbar"><div class="brand"><div class="logo">SB</div><div><strong>SyncBridge Lab</strong><small>An offline-first synchronization lab with local outbox, server versions, idempotent commands, conflicts, review, retry, and continuity</small></div></div>
-<div class="top-meta"><span class="pill">.NET 8 / ASP.NET Core / C# 12</span><span class="pill accent">Synthetic portfolio environment</span></div></header>
-<div class="body-grid"><aside class="sidebar"><div class="side-label">Evidence views</div><nav class="nav"><a class="" href="overview.html"><span>Overview</span></a><a class="" href="workflow.html"><span>Workflow</span></a><a class="" href="review.html"><span>Review</span></a><a class="active" href="assurance.html"><span>Assurance</span></a><a class="" href="reporting.html"><span>Reporting</span></a><a class="" href="boundaries.html"><span>Boundaries</span></a></nav><div class="sidebar-note"><strong>Two screenshot groups</strong><br>SG01 - Offline Outbox, Sync, and Device Continuity<br><br>SG02 - Conflict Review, Recovery, and Audit Evidence</div></aside>
-<main class="main">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Technical support lab · Core two-SG project</div>
-        <h1>Release assurance</h1>
-        <p>Verification is explicit, repeatable, and bounded by what the generated project can honestly prove.</p>
-      </div>
-      <div class="hero-status">
-        <div class="status-line"><span class="status-dot"></span><span>Generated review baseline</span></div>
-        <p>v0.1.0 · synthetic data · local-first proof · native toolchain review still required where stated.</p>
-      </div>
-    </section><div class="grid-2"><section class="panel"><div class="eyebrow">Verification gates</div><h2>SG02 - Conflict Review, Recovery, and Audit Evidence</h2><div class="checks"><div class="check"><i></i><strong>Outbox durability</strong><b>Passed</b><span>Commands survive restart fixture</span></div><div class="check"><i></i><strong>Idempotent replay</strong><b>Passed</b><span>Duplicate command ignored</span></div><div class="check"><i></i><strong>Conflict preservation</strong><b>Passed</b><span>Both values retained</span></div><div class="check"><i></i><strong>Retry cap</strong><b>Passed</b><span>Moves to review after limit</span></div></div></section><div class="visual"><div class="visual-title">Offline device continuity</div><div class="device-flow">
-        <div class="device"><div class="screen"></div><strong>Phone A</strong><small>Outbox 4</small></div><div class="arrow">⇄</div>
-        <div class="device"><div class="screen"></div><strong>Sync bridge</strong><small>Idempotent queue</small></div><div class="arrow">⇄</div>
-        <div class="device"><div class="screen"></div><strong>Server</strong><small>Conflict 1</small></div></div></div></div><footer class="footer"><span>Created by Codie Shannon · SyncBridge Lab · v0.1.0</span><span>All devices, records, commands, and conflicts are synthetic. The lab has no cloud account requirement.</span></footer></main></div></div></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery & Idempotency</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="shell">
+<div class="eyebrow">SyncBridge Lab · v1.0.0</div>
+<h1>Recovery & Idempotency</h1>
+<p class="lead">Duplicate commands do not apply twice, and out-of-order acknowledgements are blocked.</p>
+<p><span class="badge">.NET 8</span><span class="badge">Offline-first</span><span class="badge">Synthetic only</span></p>
+<section class="grid"><div class='card'><strong>Replay ignored</strong><p>Inspectable, deterministic portfolio proof.</p></div><div class='card'><strong>Ordered ack</strong><p>Inspectable, deterministic portfolio proof.</p></div><div class='card'><strong>Bounded recovery</strong><p>Inspectable, deterministic portfolio proof.</p></div><div class='card'><strong>Audit event</strong><p>Inspectable, deterministic portfolio proof.</p></div></section>
+</main>
+</body>
+</html>
