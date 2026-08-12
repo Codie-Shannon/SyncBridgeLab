@@ -18,6 +18,40 @@ function Resolve-Browser {
     throw 'Microsoft Edge or Google Chrome is required for native evidence capture.'
 }
 
+function Assert-CaptureRoute {
+    param([Parameter(Mandatory)][string]$Url)
+
+    try {
+        $Response = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 10
+    }
+    catch {
+        throw "Evidence route preflight failed for ${Url}: $($_.Exception.Message)"
+    }
+
+    if ($Response.StatusCode -lt 200 -or $Response.StatusCode -ge 300) {
+        throw "Evidence route preflight returned HTTP $($Response.StatusCode) for $Url"
+    }
+
+    $Body = [string]$Response.Content
+    if ([string]::IsNullOrWhiteSpace($Body)) {
+        throw "Evidence route preflight returned an empty body for $Url"
+    }
+
+    $ErrorSignals = @(
+        '404',
+        'Not Found',
+        'page could not be found',
+        'Cannot GET',
+        'ERR_CONNECTION'
+    )
+
+    foreach ($Signal in $ErrorSignals) {
+        if ($Body.IndexOf($Signal, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            throw "Evidence route preflight found error text '$Signal' for $Url"
+        }
+    }
+}
+
 $Browser = Resolve-Browser
 $WebProject = Join-Path $RepoRoot 'src\SyncBridgeLab.Web\SyncBridgeLab.Web.csproj'
 $WebDll = Join-Path $RepoRoot 'src\SyncBridgeLab.Web\bin\Release\net8.0\SyncBridgeLab.Web.dll'
@@ -36,7 +70,7 @@ if ($LASTEXITCODE -ne 0) { throw 'SyncBridge Lab Web Release build failed before
 $Process = Start-Process `
     -FilePath 'dotnet' `
     -ArgumentList @($WebDll,'--urls',$BaseUrl) `
-    -WorkingDirectory (Split-Path $WebDll -Parent) `
+    -WorkingDirectory (Split-Path $WebProject -Parent) `
     -RedirectStandardOutput $StdOut `
     -RedirectStandardError $StdErr `
     -PassThru
@@ -153,6 +187,9 @@ try {
             $GroupDir = Join-Path $EvidenceRoot $Spec.Group
             New-Item -ItemType Directory -Force -Path $GroupDir | Out-Null
             $Output = Join-Path $GroupDir $Spec.File
+            $CaptureUrl = "$BaseUrl/$($Spec.Page)"
+
+            Assert-CaptureRoute -Url $CaptureUrl
             Remove-Item -LiteralPath $Output -Force -ErrorAction SilentlyContinue
 
             $Args = @(
@@ -162,7 +199,7 @@ try {
                 "--user-data-dir=$TempProfile"
                 "--window-size=$($Spec.Size)"
                 "--screenshot=$Output"
-                "$BaseUrl/$($Spec.Page)"
+                $CaptureUrl
             )
 
             $Capture = Start-Process -FilePath $Browser -ArgumentList $Args -Wait -PassThru
